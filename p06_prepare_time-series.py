@@ -81,6 +81,7 @@ df = df.loc[df[index_column].isin(dfc[dfc >= 30].index.values), :]
 # weigh all hexagons by population for each country, then one country = one vote
 dfg = weighted_mean(df, ['iso3', 'year'], columns, 'population')
 
+# archived ecmwf forecasts for 2006 have mostly missing values
 dfg = dfg.loc[dfg['year'] != 2006, :]
 
 dfc = dfg.groupby('iso3').sum().reset_index()

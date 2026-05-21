@@ -31,8 +31,8 @@ def linear_fit_predictions(dataframe, variable_y, variables_x, weights=None):
 	if weights == None:
 		res = sm.OLS.from_formula(formula=formula, data=dataframe).fit(missing='drop').get_robustcov_results()
 	else:
-		w = df[weights] if isinstance(weights, str) else weights
-		res = sm.WLS.from_formula(formula, data=df, weights=w, missing='drop').fit(missing='drop').get_robustcov_results()
+		w = dataframe[weights] if isinstance(weights, str) else weights
+		res = sm.WLS.from_formula(formula, data=dataframe, weights=w, missing='drop').fit(missing='drop').get_robustcov_results()
 	pred = res.get_prediction(dataframe).summary_frame(alpha=0.05)
 	pred.loc[:, variables_x] = dataframe.loc[:, variables_x].values
 	dx = res.summary2(float_format="%.5f").tables[1].iloc[:, [0, 1, 3]]

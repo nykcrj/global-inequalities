@@ -42,49 +42,47 @@ time_utc = 0
 ## =============================== ##
 ## create a station list for NOAA daily GSOD
 
-if False:
-	
-	station_dict = []
-	ipath = os.path.join(DATAPATH_STATIONS, 'noaa_isd_gsod')
-	for year in YEARS:
-		print(year)
-		ifiles = os.listdir(os.path.join(ipath, str(year)))
-		for ifile in ifiles:
-			df = pd.read_csv(os.path.join(ipath, str(year), ifile))
-			df.loc[df['PRCP'] < 0., 'PRCP'] = np.nan
-			station = ifile.split('.')[0]
-			nobs = df['PRCP'].count()
-			lon = float(df['LONGITUDE'].values[0])
-			lat = float(df['LATITUDE'].values[0])
-			station_dict.append({'station': station, 'year': year, 'nobs': nobs, 'longitude': lon, 'latitude': lat})
+station_dict = []
+ipath = os.path.join(DATAPATH_STATIONS, 'noaa_isd_gsod')
+for year in YEARS:
+	print(year)
+	ifiles = os.listdir(os.path.join(ipath, str(year)))
+	for ifile in ifiles:
+		df = pd.read_csv(os.path.join(ipath, str(year), ifile))
+		df.loc[df['PRCP'] < 0., 'PRCP'] = np.nan
+		station = ifile.split('.')[0]
+		nobs = df['PRCP'].count()
+		lon = float(df['LONGITUDE'].values[0])
+		lat = float(df['LATITUDE'].values[0])
+		station_dict.append({'station': station, 'year': year, 'nobs': nobs, 'longitude': lon, 'latitude': lat})
 
-	df_stations = pd.DataFrame(station_dict)
-	df_stations.to_csv(os.path.join(ipath, 'GSOD_stationlist_precipitation.csv'), index=False)
+df_stations = pd.DataFrame(station_dict)
+df_stations.to_csv(os.path.join(ipath, 'GSOD_stationlist_precipitation.csv'), index=False)
 
-	nyears = df_stations.loc[df_stations['nobs'] > 0., :].groupby('station')['year'].count()
-	stations = nyears[nyears == 10].index.values
-	df_stations.loc[df_stations['station'].isin(stations), :].to_csv(os.path.join(ipath, 'GSOD_stationlist_precipitation_continuous.csv'), index=False)
+nyears = df_stations.loc[df_stations['nobs'] > 0., :].groupby('station')['year'].count()
+stations = nyears[nyears == 10].index.values
+df_stations.loc[df_stations['station'].isin(stations), :].to_csv(os.path.join(ipath, 'GSOD_stationlist_precipitation_continuous.csv'), index=False)
 
-	import geopandas as gpd
-	import matplotlib.pyplot as plt
-	import matplotlib as mpl
-	import seaborn as sns
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+import seaborn as sns
 
-	datafile = "countries.shp"
-	gdf_countries = gpd.read_file(os.path.join(DATAPATH_SHAPES, datafile))
+datafile = "countries.shp"
+gdf_countries = gpd.read_file(os.path.join(DATAPATH_SHAPES, datafile))
 
-	gdf = gpd.GeoDataFrame(df_stations, geometry=gpd.points_from_xy(df_stations.longitude, df_stations.latitude)).set_crs('EPSG:4326')
+gdf = gpd.GeoDataFrame(df_stations, geometry=gpd.points_from_xy(df_stations.longitude, df_stations.latitude)).set_crs('EPSG:4326')
 
-	fig, ax = plt.subplots(figsize=(8,4))
-	gdf_countries.plot(ax=ax, alpha=1., facecolor='#f0f0f0', lw=0.5, edgecolor='k')
-	gdf.plot(ax=ax, alpha=1., facecolor='r', marker='o', edgecolor='none', markersize=6.)
-	ax.set_xlim(-130., 180.)
-	ax.set_ylim(-60., 75.)
-	ax.plot(ax.get_xlim(), [-23.5, -23.5], 'k--', linewidth=0.5)
-	ax.plot(ax.get_xlim(), [23.5, 23.5], 'k--', linewidth=0.5)
-	ax.set_xlabel(None)
-	ax.set_ylabel(None)
-	fig.savefig('./figures/map_points_stations_tp_2011-2020.png', bbox_inches='tight', dpi=400)
+fig, ax = plt.subplots(figsize=(8,4))
+gdf_countries.plot(ax=ax, alpha=1., facecolor='#f0f0f0', lw=0.5, edgecolor='k')
+gdf.plot(ax=ax, alpha=1., facecolor='r', marker='o', edgecolor='none', markersize=6.)
+ax.set_xlim(-130., 180.)
+ax.set_ylim(-60., 75.)
+ax.plot(ax.get_xlim(), [-23.5, -23.5], 'k--', linewidth=0.5)
+ax.plot(ax.get_xlim(), [23.5, 23.5], 'k--', linewidth=0.5)
+ax.set_xlabel(None)
+ax.set_ylabel(None)
+fig.savefig('./figures/map_points_stations_tp_2011-2020.png', bbox_inches='tight', dpi=400)
 
 ## =============================== ##
 

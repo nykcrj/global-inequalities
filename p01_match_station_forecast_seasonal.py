@@ -68,7 +68,7 @@ for year in YEARS:
 
 	## =========================================
 
-	forecastdir = os.path.join(DATAPATH_FORECAST, 'seasonal')
+	forecastdir = os.path.join(DATAPATH_FORECAST_ECMWF, 'seasonal')
 
 	forecastfile = 'seasonal_cds_{0:s}_{1:s}_{2:04d}_{3:s}_monthly.grb'.format(\
 		center, system, year, variable_label)

@@ -60,7 +60,7 @@ df_acc = df_acc.replace([-np.inf, np.inf], np.nan)
 # Read station counts (1985–2020), filter, compute density
 # ======================================================================
 df = pd.read_csv(os.path.join(DATAPATH, 'stations_1985-2020_nobs.csv'))
-df = df.loc[df['year'].between(1985, 2020), :]
+df = df.loc[df['year'].between(2011, 2020), :]
 df = df.loc[
 	(df['slp_utc12'] > 0.0) |
 	(df['slp_utc00'] > 0.0),
@@ -69,16 +69,13 @@ df = df.loc[
 df['nobs'] = (df['slp_utc12'] + df['slp_utc00']) / 2.0
 df = df.loc[df['nobs'] > 0.0, :]
 
-dfc = pd.read_csv(os.path.join(DATAPATH, 'stations_1985-2020_countries.csv'))
-dfc = dfc.drop(columns=['lat', 'lon'])
+## add country to each station
+dfc = pd.read_csv(os.path.join(DATAPATH, 'stations_1985-2020_countries.csv')).drop(columns=['lat', 'lon'])
+
 df = df.merge(dfc, on=['station_id', 'year'], how='left')
 df = df.sort_values(by=['station_id', 'year'], ascending=True)
 df = df.groupby(['iso3', 'station_id']).last().reset_index()
-df = (
-	df.loc[df['year'].between(2011, 2020), :]
-	.groupby('iso3')['station_id']
-	.count()
-).reset_index()
+df = df.groupby('iso3')['station_id'].nunique().reset_index()
 
 df['density_stations'] = df['station_id'].apply(lambda x: x) / df['iso3'].apply(lambda x: iso2area.get(x, np.nan))
 df['density_stations'] = df['density_stations'] * 1e4

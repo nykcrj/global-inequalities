@@ -97,7 +97,7 @@ for year in YEARS:
 		
 		## =========================================
 
-		forecastdir = os.path.join(DATAPATH_FORECAST_ECMWF, 'gfs_utc{0:02d}'.format(time_utc))
+		forecastdir = os.path.join(DATAPATH_FORECAST_GFS, 'gfs_utc{0:02d}'.format(time_utc))
 
 		for d in range(0, 8+1, 1):
 			
@@ -114,8 +114,9 @@ for year in YEARS:
 					)
 			result = subprocess.check_output(cdo_command, shell=True)
 			print(result)
-
-			if (year != 2015) & (d > 0):
+			
+			# first year has no prior year
+			if (year != 2011) & (d > 0):
 				cdo_command = 'cdo -O -b 32 remapnn,lon={0:f}_lat={1:f} -setgridtype,regular -selyear,{2:04d} {3:s} {4:s}'.format(\
 						lon, lat, year,
 						os.path.join(forecastdir, forecastfile_prior),

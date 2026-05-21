@@ -6,6 +6,7 @@ DATAPATH_RADIOSONDES = 'X' # this is the directory where the NOAA radiosondes wi
 DATAPATH_FORECAST_MERGED = 'X' # this is the directory where the matched station - forecast data will be saved, e.g. in a subfolder noaa_isd_forecast_era5
 DATAPATH_ERA5 = 'X'
 DATAPATH_FORECAST_ECMWF = 'X'
+DATAPATH_FORECAST_GFS = 'X'
 DATAPATH_SHAPES = 'X'
 
 HEX_RES = 2

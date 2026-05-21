@@ -15,20 +15,9 @@ Computational requirements
 
 ### Software Requirements
 
-- Python 3.10.9
-  - `numpy` 1.23.4
-  - `pandas` 1.5.1
-  - `scipy` 1.10.0
-  - `statsmodels` 0.13.5
-  - `geopandas` 0.12.0
-  - `xarray` 2022.10.0
-  - `matplotlib` 3.6.1
-  - `seaborn` 0.12.0
-  - `shap` 0.47.2
-  - `xgboost` 3.0.2
-  - `sklearn` 1.5.2
+Recommended software version: Python 3.10.9.
 
-The file `requirements.txt` lists these dependencies, please run `pip install -r requirements.txt` as the first step. See [https://pip.readthedocs.io/en/1.1/requirements.html](https://pip.readthedocs.io/en/1.1/requirements.html) for further instructions on using the `requirements.txt` file.
+The file `requirements.txt` lists all packages and dependencies, please run `pip install -r requirements.txt` as the first step. See [https://pip.readthedocs.io/en/1.1/requirements.html](https://pip.readthedocs.io/en/1.1/requirements.html) for further instructions on using the `requirements.txt` file.
 
 ### Memory and Runtime Requirements
 
