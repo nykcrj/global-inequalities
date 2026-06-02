@@ -10,6 +10,7 @@ figures:
 	python3 ./p12_plot_national_forecasts_wmo.py
 
 rename:
+	mkdir -p figures_final
 	cp ./figures/map_countries_corr_d01.png ./figures_final/figure_01a.png
 	cp ./figures/scatter_coloured_log_gdp_pc_2011_2020_corr_d01_dots_oneplot.pdf ./figures_final/figure_01b.pdf
 	cp ./figures/lines_incomegroup_wide.pdf ./figures_final/figure_01c.pdf

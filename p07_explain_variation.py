@@ -29,6 +29,8 @@ SEED = 1
 
 np.random.seed(SEED)
 
+os.makedirs('./tables', exist_ok=True)
+
 # ======================================================================
 # Helper function to format station IDs
 # ======================================================================
@@ -167,6 +169,7 @@ def tree_predict(dfr, explanatory, dfX):
 		subsample=0.8,
 		colsample_bytree=0.8,
 		objective='reg:squarederror',
+		random_state=SEED,
 		n_jobs=1
 	).fit(X, y)
 
@@ -523,7 +526,7 @@ fig_rob.savefig(
 # ======================================================================
 # predictions
 # ======================================================================
-## table S3
+## table S4
 
 geography_cols    = ['lat', 'lon', 'tropic']
 station_cols      = ['density_stations']
@@ -554,7 +557,7 @@ dfs.to_latex(buf=os.path.join(tablepath, tablefile), index=False, encoding='utf-
 
 
 ## ======================================================================
-## table S4
+## table S3
 
 geography_cols    = ['lat', 'lon', 'tropic']
 station_cols      = ['density_stations']

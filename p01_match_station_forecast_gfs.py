@@ -54,6 +54,7 @@ df_subset['station_id'] = df_subset['station_id'].apply(lambda x: correct_statio
 stations_subset = df_subset['station_id'].unique()
 
 #stations_subset = ['72231612958']
+time_utc = 12
 
 ## =============================== ##
 
@@ -81,8 +82,6 @@ for year in YEARS:
 	for station_id in df_stations.index.values:
 
 		print(station_id)
-
-		time_utc = 12
 
 		ofile = os.path.join(opath, str(year), '{0:s}_{1:d}_utc{2:02d}_{3:s}.csv'.format(station_id, year, time_utc, variable_label))
 

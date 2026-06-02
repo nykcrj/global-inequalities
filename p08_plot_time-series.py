@@ -20,6 +20,8 @@ from parameters import *
 COLORS_INCOME = [COLOR1, COLOR8, COLOR5, COLOR7]
 income2color = dict(zip(['High', 'Upper middle', 'Lower middle', 'Low'], COLORS_INCOME[::-1]))
 
+os.makedirs('./tables', exist_ok=True)
+
 ## =============================== ##
 
 dfg = pd.read_csv(os.path.join(DATAPATH, 'data_countries_timeseries.csv'))

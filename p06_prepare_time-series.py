@@ -30,16 +30,28 @@ df_gdp = df_gdp.sort_values(by='income_group_2020', ascending=True)
 ## =============================== ##
 
 def weighted_mean(df, columns_groups, columns_values, column_weights):
-	columns_weighted = []
-	for col in columns_values:
-		df[col + '_w'] = df[col].values * df[column_weights].values
-		columns_weighted.append(col + '_w')
-	dfg = df.groupby(columns_groups).sum().reset_index()
-	for col in columns_weighted:
-		dfg[col] = dfg[col].values / dfg[column_weights].values
-	dfg = dfg.drop(columns=columns_values).rename(columns=dict(zip(columns_weighted, columns_values)))
-	dfg = dfg.loc[:, columns_groups + columns_values]
-	return dfg
+	rows = []
+
+	for keys, dfg in df.groupby(columns_groups):
+		if not isinstance(keys, tuple):
+			keys = (keys,)
+
+		row = dict(zip(columns_groups, keys))
+
+		for col in columns_values:
+			x = pd.to_numeric(dfg[col], errors='coerce')
+			w = pd.to_numeric(dfg[column_weights], errors='coerce').fillna(0.0)
+
+			mask = x.notna() & np.isfinite(x) & np.isfinite(w) & (w > 0)
+
+			if mask.sum() == 0:
+				row[col] = np.nan
+			else:
+				row[col] = (x.loc[mask] * w.loc[mask]).sum() / w.loc[mask].sum()
+
+		rows.append(row)
+
+	return pd.DataFrame(rows)
 
 ## =============================== ##
 

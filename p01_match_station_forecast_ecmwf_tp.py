@@ -37,7 +37,7 @@ variable_ecmwf = 'tp'
 variable_era5 = 'tp'
 variable_stations = 'precipitation'
 variable_label = 'tp'
-time_utc = 0
+time_utc = 0 # daily accumulation 
 
 ## =============================== ##
 ## create a station list for NOAA daily GSOD

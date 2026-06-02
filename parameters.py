@@ -1,15 +1,16 @@
 #!/usr/bin/env python
 
 DATAPATH = './data' # this is the main data directory
-DATAPATH_STATIONS = 'X' # this is the directory where the NOAA ISD data will be downloaded; into a subdirectory noaa_isd
-DATAPATH_RADIOSONDES = 'X' # this is the directory where the NOAA radiosondes will be downloaded; into a subfolder noaa_igra
-DATAPATH_FORECAST_MERGED = 'X' # this is the directory where the matched station - forecast data will be saved, e.g. in a subfolder noaa_isd_forecast_era5
-DATAPATH_ERA5 = 'X'
-DATAPATH_FORECAST_ECMWF = 'X'
-DATAPATH_FORECAST_GFS = 'X'
-DATAPATH_SHAPES = 'X'
+DATAPATH_STATIONS = './data' # this is the directory where the NOAA ISD data will be downloaded
+DATAPATH_RADIOSONDES = './data' # this is the directory where the NOAA radiosondes will be downloaded
+DATAPATH_FORECAST_MERGED = './data/' # this is the directory where the matched station - forecast data will be saved
+DATAPATH_ERA5 = './data/'
+DATAPATH_FORECAST_ECMWF = './data/'
+DATAPATH_FORECAST_GFS = './data/'
+DATAPATH_SHAPES = './data/'
 
 HEX_RES = 2
+HEX_RES_OCEAN = 3 # for more detailed map
 
 #color_palette = \
 #	['#CC6677', '#332288', '#DDCC77', '#117733', '#88CCEE', '#882255', '#44AA99', '#999933', '#AA4499']

@@ -361,7 +361,6 @@ yvariable = 'corr_analysis_d01'
 
 dfr = df.loc[df.loc[:, [xvariable, yvariable]].isnull().sum(axis=1) == 0, :]
 dfr = dfr.sort_values(by=[xvariable], ascending=True).set_index('iso3')
-dfr[yvariable] = dfr[yvariable].abs()
 
 fig, ax = plt.subplots(figsize=(2,3))
 for iso in dfr.index.values:
@@ -440,7 +439,6 @@ yvariable = 'corr_d01'
 
 dfr = df.loc[df.loc[:, [xvariable, yvariable]].isnull().sum(axis=1) == 0, :]
 dfr = dfr.sort_values(by=[xvariable], ascending=True).set_index('iso3')
-dfr[yvariable] = dfr[yvariable].abs()
 
 fig, ax = plt.subplots(figsize=(2,3))
 for iso in dfr.index.values:

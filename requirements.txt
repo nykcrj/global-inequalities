@@ -1,12 +1,24 @@
+# Core numerical/data stack
 numpy==1.23.4
 pandas==1.5.1
 scipy==1.10.0
 statsmodels==0.13.5
-geopandas==0.12.0
-xarray==2022.10.0
-netCDF4>=1.6,<2
+
+# Plotting
 matplotlib==3.6.1
 seaborn==0.12.0
+
+# Geospatial processing
+geopandas==0.12.0
+rtree==1.0.1
+
+# Gridded meteorological data
+xarray==2022.10.0
+netCDF4>=1.6,<2
+cfgrib>=0.9.10,<0.10
+eccodes>=1.5,<2
+
+# Machine learning / variance decomposition
 shap==0.47.2
 xgboost==3.0.2
 scikit-learn==1.5.2
