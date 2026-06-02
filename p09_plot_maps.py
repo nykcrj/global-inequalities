@@ -181,13 +181,14 @@ def linear_fit_predictions(dataframe, variable_y, variables_x):
 
 datafile = 'data_countries_weighted_ecmwf_2011-2020_t2m_utc12.csv'
 df_gdp = pd.read_csv(os.path.join(DATAPATH, datafile))
+
+## ======
+
 dfr = df.reset_index().merge(df_gdp, on=['iso3'], how='inner')
-dfr = dfr.merge(df_rs, on=['iso3'], how='left')
 dfr = dfr.merge(dfg, on=['iso3'], how='left')
 
 dfr['log_gdp_pc_2011_2020'] = np.log(dfr['gdp_pc_2011_2020']).replace([-np.inf, np.inf], np.nan)
 dfr['log_density_stations'] = np.log(dfr['density_stations']).replace([-np.inf, np.inf], np.nan)
-dfr['log_density_radiosondes'] = np.log(dfr['density_radiosondes']).replace([-np.inf, np.inf], np.nan)
 dfr = dfr.sort_values(by='log_gdp_pc_2011_2020', ascending=True)
 
 xvariable = 'log_gdp_pc_2011_2020'
@@ -205,6 +206,14 @@ ax.set_ylabel('log Station density\n(10,000 km-2)')
 sns.despine(ax=ax, offset=1.0, right=True, top=True)
 fig.savefig('./figures/scatter_gdp_stationdensity.png',
 			bbox_inches='tight', transparent=True, dpi=300)
+
+## ======
+
+dfr = df_rs.reset_index().merge(df_gdp, on=['iso3'], how='inner')
+
+dfr['log_gdp_pc_2011_2020'] = np.log(dfr['gdp_pc_2011_2020']).replace([-np.inf, np.inf], np.nan)
+dfr['log_density_radiosondes'] = np.log(dfr['density_radiosondes']).replace([-np.inf, np.inf], np.nan)
+dfr = dfr.sort_values(by='log_gdp_pc_2011_2020', ascending=True)
 
 xvariable = 'log_gdp_pc_2011_2020'
 yvariable = 'log_density_radiosondes'
